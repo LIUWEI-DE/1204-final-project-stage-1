@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form class="input-group mb-4" method="get" action="/">
+    <input type="text" name="search" class="form-control" placeholder="搜尋商品..." value="{{ keyword }}">
+    <button class="btn btn-primary">搜尋</button>
+</form>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for p in products %}
+    <div class="col">
+        <div class="card shadow-sm">
+            {% if p.image %}
+            <img src="{{ url_for('static', filename='uploads/' + p.image) }}" class="card-img-top">
+            {% else %}
+            <img src="https://via.placeholder.com/400x300?text=No+Image" class="card-img-top">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ p.content }}</h5>
+                <p class="card-text text-muted">{{ p.store }} | {{ p.category }}</p>
+                <p class="fw-bold text-danger">$ {{ p.price }}</p>
+
+                <a href="/detail/{{ p.id }}" class="btn btn-sm btn-primary">查看商品</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

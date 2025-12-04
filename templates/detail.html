@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow p-4">
+
+  {% if product.image %}
+  <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="img-fluid mb-3 rounded">
+  {% else %}
+  <img src="https://via.placeholder.com/500" class="img-fluid mb-3 rounded">
+  {% endif %}
+
+  <h3>{{ product.content }}</h3>
+  <p class="text-muted">店家：{{ product.store }}</p>
+  <p>分類：{{ product.category }}</p>
+  <p class="fw-bold text-danger">價格：$ {{ product.price }}</p>
+
+  <a href="/buy/{{ product.id }}" class="btn btn-primary">購買</a>
+</div>
+
+{% endblock %}
